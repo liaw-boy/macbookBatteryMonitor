@@ -352,6 +352,7 @@
 "等待 CPU 資料" = "Waiting for CPU data";
 "授權已取消或安裝失敗，已關閉此選項。" = "Authorization was canceled or installation failed, so this option was turned off.";
 "等待系統管理員授權" = "Waiting for administrator authorization";
+"macbookBatteryMonitor 要安裝背景服務，用來讀取 CPU 耗電與排定智慧充電喚醒。" = "macbookBatteryMonitor wants to install a background service to read CPU power and schedule smart charging wake-ups.";
 "無法安裝 CPU 服務：%@" = "Couldn't install the CPU service: %@";
 "已關閉並移除 CPU 服務" = "Turned off and removed the CPU service";
 "已關閉 CPU 取樣；智慧充電的精準喚醒仍使用管理員服務" = "CPU sampling is off; smart charging's precise wake still uses the admin service";
