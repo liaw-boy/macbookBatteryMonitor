@@ -209,6 +209,13 @@
 "警告" = "Warning";
 "嚴重" = "Critical";
 "外接磁碟" = "External disk";
+"本機磁碟" = "Internal disk";
+"上一顆磁碟" = "Previous disk";
+"下一顆磁碟" = "Next disk";
+"正在退出…" = "Ejecting…";
+"退出「%@」" = "Eject “%@”";
+"退出%@" = "Eject %@";
+"無法退出：可能有程式正在使用這顆磁碟，請先關閉相關的檔案或 App 再試一次。" = "Couldn't eject: an app may be using this disk. Close the related files or apps and try again.";
 "乙太網路" = "Ethernet";
 "無法啟動系統的測速工具" = "Couldn't start the system speed test tool";
 "測速失敗，請確認網路連線後再試一次" = "The speed test failed. Check your network connection and try again.";
