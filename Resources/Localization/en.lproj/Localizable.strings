@@ -15,6 +15,7 @@
 "%lld 分鐘" = "%lld min";
 "%lld 小時" = "%lld h";
 "%lld 小時 %lld 分" = "%lld h %lld min";
+"%lld 天" = "%lld d";
 "每秒更新" = "Updates every second";
 "每 %lld 秒更新" = "Updates every %lld s";
 
@@ -420,8 +421,8 @@
 "上一頁（⌘[）" = "Back (⌘[)";
 "下一頁（⌘]）" = "Forward (⌘])";
 "系統判斷目前沒有可用的網路" = "macOS reports that no network is available";
-"低數據模式" = "Low Data Mode";
-"按流量計費（例如手機熱點）" = "Metered (such as a phone hotspot)";
+"低數據模式：系統會減少背景網路用量" = "Low Data Mode: macOS reduces background network use";
+"按流量計費（例如手機熱點）：系統會減少背景下載" = "Metered (such as a phone hotspot): macOS reduces background downloads";
 "按住 Shift" = "Hold Shift";
 "按住 Option" = "Hold Option";
 "按住 Control" = "Hold Control";
