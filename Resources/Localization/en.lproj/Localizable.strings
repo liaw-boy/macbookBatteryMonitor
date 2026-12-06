@@ -120,6 +120,20 @@
 "每日整機用電 · 沒有功率紀錄" = "Daily total energy · no power records";
 "沒有紀錄" = "No records";
 "%@ 度" = "%@ kWh";
+"用電回顧" = "Energy Recap";
+"今天沒有耗電紀錄" = "No power records today";
+"昨天沒有耗電紀錄" = "No power records yesterday";
+"近 7 天沒有耗電紀錄" = "No power records in the last 7 days";
+"今天整機用電 %@（%@）" = "%@ used today (%@)";
+"昨天整機用電 %@（%@）" = "%@ used yesterday (%@)";
+"近 7 天整機用電 %@（%@）" = "%@ used in the last 7 days (%@)";
+"平均耗電" = "Average power";
+"運作時間" = "Active time";
+"最高耗電" = "Peak power";
+"最低耗電" = "Lowest power";
+"換算度數" = "Energy (kWh)";
+"依耗電歷史計算（睡眠與 App 沒在執行的時段不列入）" = "Based on power history (sleep and times when the app wasn't running are not counted)";
+"%lld 天" = "%lld d";
 
 /* 系統監控面板 */
 "%@・%@" = "%@ · %@";
