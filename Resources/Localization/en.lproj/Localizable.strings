@@ -123,10 +123,10 @@
 "用電回顧" = "Energy Recap";
 "今天沒有耗電紀錄" = "No power records today";
 "昨天沒有耗電紀錄" = "No power records yesterday";
-"近 7 天沒有耗電紀錄" = "No power records in the last 7 days";
-"今天整機用電 %@（%@）" = "%@ used today (%@)";
-"昨天整機用電 %@（%@）" = "%@ used yesterday (%@)";
-"近 7 天整機用電 %@（%@）" = "%@ used in the last 7 days (%@)";
+"近 7 天沒有耗電紀錄" = "No power records";
+"今天整機用電 %@（%@）" = "%@ (%@)";
+"昨天整機用電 %@（%@）" = "%@ (%@)";
+"近 7 天整機用電 %@（%@）" = "%@ (%@)";
 "平均耗電" = "Average power";
 "運作時間" = "Active time";
 "最高耗電" = "Peak power";
