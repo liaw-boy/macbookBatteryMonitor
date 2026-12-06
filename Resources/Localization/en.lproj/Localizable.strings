@@ -529,6 +529,7 @@
 "無法連線到 GitHub，請稍後再試" = "Couldn't connect to GitHub. Try again later.";
 "App 所在位置沒有寫入權限，請到 GitHub 手動下載" = "No write permission where the app is located. Download it from GitHub manually.";
 "下載失敗：%@" = "Download failed: %@";
+"下載失敗，請稍後再試，或到 GitHub 手動下載" = "Download failed. Try again later, or download it manually from GitHub.";
 "這個版本沒有更新簽章，不能一鍵更新" = "This version has no update signature, so it can't be installed with one-click update";
 "更新簽章驗證失敗，已取消更新" = "The update signature couldn't be verified; the update was canceled";
 "校驗檔裡找不到這個下載檔" = "This download isn't listed in the checksum file";
