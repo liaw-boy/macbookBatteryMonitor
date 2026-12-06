@@ -31,7 +31,7 @@
 "耗電歷史" = "History";
 "耗電排行" = "Energy";
 "周邊設備" = "Devices";
-"今日" = "Today";
+"回顧" = "Recap";
 "1 小時" = "1 Hour";
 "24 小時" = "24 Hours";
 "7 天" = "7 Days";
@@ -96,16 +96,30 @@
 "充電器" = "Charger";
 
 /* 今日 */
-"今日電量回顧" = "Today's Battery Recap";
-"淨變化" = "Net change";
 "用掉" = "Used";
 "補回" = "Charged";
 "接電" = "Plugged in";
 "使用電池" = "On battery";
 "最長一次" = "Longest stretch";
 "依電量歷史計算（App 沒在執行的時段不列入）" = "Based on battery history (times when the app wasn't running are not counted)";
-"今天還沒有紀錄" = "No records yet today";
+"電量回顧" = "Battery Recap";
+"回顧範圍" = "Recap range";
+"今天" = "Today";
+"昨天" = "Yesterday";
+"近 7 天" = "Last 7 Days";
+"今天沒有紀錄" = "No records today";
+"昨天沒有紀錄" = "No records yesterday";
+"近 7 天沒有紀錄" = "No records in the last 7 days";
+"今天用掉 %lld%%，補回 %lld%%，淨變化 %@%%" = "Used %lld%% today, charged %lld%%, net %@%%";
+"昨天用掉 %lld%%，補回 %lld%%，淨變化 %@%%" = "Used %lld%% yesterday, charged %lld%%, net %@%%";
+"近 7 天用掉 %lld%%，補回 %lld%%" = "Used %lld%% in the last 7 days, charged %lld%%";
 "今天用掉 %lld%%，補回 %lld%%" = "Used %lld%% today, charged %lld%%";
+"使用電池 %@・最長一次 %@" = "On battery %@ · longest %@";
+"整機用電" = "Total energy";
+"每日整機用電 · 合計 %@（%@）" = "Daily total energy · %@ total (%@)";
+"每日整機用電 · 沒有功率紀錄" = "Daily total energy · no power records";
+"沒有紀錄" = "No records";
+"%@ 度" = "%@ kWh";
 
 /* 系統監控面板 */
 "%@・%@" = "%@ · %@";

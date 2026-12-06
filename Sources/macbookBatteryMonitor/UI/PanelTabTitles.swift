@@ -10,7 +10,7 @@ extension BottomTab {
         case .history: return desktop ? String(localized: "耗電歷史") : String(localized: "電量歷史")
         case .processes: return String(localized: "耗電排行")
         case .peripherals: return String(localized: "周邊設備")
-        case .today: return String(localized: "今日")
+        case .today: return String(localized: "回顧")
         }
     }
 }
@@ -21,6 +21,16 @@ extension HistoryRange {
         case .hour: return String(localized: "1 小時")
         case .day: return String(localized: "24 小時")
         case .week: return String(localized: "7 天")
+        }
+    }
+}
+
+extension RecapRange {
+    var localizedTitle: String {
+        switch self {
+        case .today: return String(localized: "今天")
+        case .yesterday: return String(localized: "昨天")
+        case .week: return String(localized: "近 7 天")
         }
     }
 }
