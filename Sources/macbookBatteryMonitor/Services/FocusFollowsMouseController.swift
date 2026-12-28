@@ -122,7 +122,7 @@ final class FocusFollowsMouseController {
             sinceMoveStarted: CACurrentMediaTime() - started,
             sinceKeyDown: Self.secondsSinceKeyDown(),
             mouseButtonDown: NSEvent.pressedMouseButtons != 0,
-            modifierDown: !NSEvent.modifierFlags.intersection([.command, .option, .control, .shift]).isEmpty)
+            modifierDown: Self.modifierDown)
         // 距離不夠時不更新起點：慢慢移過去，累積夠遠一樣算
         guard input.travel >= FocusFollowsMouse.minimumTravel else { return }
         origin = location
@@ -132,17 +132,21 @@ final class FocusFollowsMouseController {
         let request = generation, asked = CACurrentMediaTime()
         let frontmost = NSWorkspace.shared.frontmostApplication?.processIdentifier
         queue.async {
-            guard let element = Self.elementToFocus(window, frontmost: frontmost) else { return }
+            guard let target = Self.elementToFocus(window, frontmost: frontmost) else { return }
             DispatchQueue.main.async {
                 MainActor.assumeIsolated {
                     let controller = FocusFollowsMouseController.shared
-                    // 問 App 的期間指標又動了、按了滑鼠或按鍵、或功能關掉了：不切
-                    guard controller.generation == request, NSEvent.pressedMouseButtons == 0,
+                    // 問 App 的期間指標又動了、按了滑鼠、按鍵或修飾鍵、或功能關掉了：不切。這之後不能再問 App，免得等回應時使用者又開始打字
+                    guard controller.generation == request, NSEvent.pressedMouseButtons == 0, !Self.modifierDown,
                           Self.secondsSinceKeyDown() > CACurrentMediaTime() - asked else { return }
-                    controller.queue.async { Self.focus(element, window: window) }
+                    controller.queue.async { Self.focus(target.element, window: window, appIsFrontmost: target.appIsFrontmost) }
                 }
             }
         }
+    }
+
+    private static var modifierDown: Bool {
+        !NSEvent.modifierFlags.intersection([.command, .option, .control, .shift]).isEmpty
     }
 
     private static func secondsSinceKeyDown() -> Double {
@@ -171,15 +175,16 @@ final class FocusFollowsMouseController {
 
     // MARK: - 切換
 
-    /// 本 App 自己的視窗（例如設定）：不經過「輔助使用」，直接用 AppKit
+    /// 本 App 自己的視窗（例如設定）：不經過「輔助使用」，直接用 AppKit。正開著對話框時不切，免得按鍵送不到對話框
     private func focusOwn(_ id: UInt32) {
-        guard let window = NSApp.windows.first(where: { $0.windowNumber == Int(id) }), window.canBecomeKey, !window.isKeyWindow else { return }
+        guard NSApp.modalWindow == nil, let window = NSApp.windows.first(where: { $0.windowNumber == Int(id) }),
+              window.attachedSheet == nil, window.canBecomeKey, !window.isKeyWindow else { return }
         NSApp.activate(ignoringOtherApps: true)
         window.makeKeyAndOrderFront(nil)
     }
 
-    /// 要切過去的視窗物件；已經是作用中、不該切、或 App 沒有回應時為 nil。在 queue 上呼叫
-    private nonisolated static func elementToFocus(_ window: FocusFollowsMouse.Window, frontmost: pid_t?) -> AXUIElement? {
+    /// 要切過去的視窗物件，與那個 App 是不是已經在最前面；已經是作用中、不該切、或 App 沒有回應時為 nil。在 queue 上呼叫
+    private nonisolated static func elementToFocus(_ window: FocusFollowsMouse.Window, frontmost: pid_t?) -> (element: AXUIElement, appIsFrontmost: Bool)? {
         // 鍵盤焦點在最前面 App 以外的地方（例如 Spotlight 這類浮動輸入框）：搶走焦點會把它關掉
         let system = AXUIElementCreateSystemWide()
         // 不設等待上限：對 system-wide 元素設定會改到整個程式的預設值；這裡在背景執行，等久一點不影響畫面
@@ -197,12 +202,12 @@ final class FocusFollowsMouseController {
         // 不在 App 視窗清單裡的（彈出框、提示、獨立的工具列）不切
         guard let element = AX.array(app, kAXWindowsAttribute).first(where: { AX.windowID(of: $0) == window.id }) else { return nil }
         AXUIElementSetMessagingTimeout(element, 0.2)
-        return AX.string(element, kAXSubroleAttribute) == kAXStandardWindowSubrole ? element : nil
+        return AX.string(element, kAXSubroleAttribute) == kAXStandardWindowSubrole ? (element, state.frontmost == true) : nil
     }
 
     /// 只把這個視窗帶到前面，不帶上同一個 App 的其他視窗（它們可能蓋住別的視窗）。在 queue 上呼叫
-    private nonisolated static func focus(_ element: AXUIElement, window: FocusFollowsMouse.Window) {
-        if AX.focusState(of: window.pid).frontmost != true, !SkyLight.focus(windowID: window.id, pid: window.pid) {
+    private nonisolated static func focus(_ element: AXUIElement, window: FocusFollowsMouse.Window, appIsFrontmost: Bool) {
+        if !appIsFrontmost, !SkyLight.focus(windowID: window.id, pid: window.pid) {
             // 私有函式不能用時退回一般的啟用
             let app = AXUIElementCreateApplication(window.pid)
             AXUIElementSetMessagingTimeout(app, 0.2)
