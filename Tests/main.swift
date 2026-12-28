@@ -359,6 +359,12 @@ snap.testRespectsSystemTiling()
 snap.testSkipsEdgesSharedWithAnotherScreen()
 print("5 window snap tests passed")
 
+let scrollPreview = ScrollPreviewTests()
+scrollPreview.testReverseIsRelativeToSystem()
+scrollPreview.testDirections()
+scrollPreview.testLoopsSmoothly()
+print("3 scroll preview tests passed")
+
 let connected = ConnectedDevicesTests()
 connected.testUSBFiltering()
 connected.testThunderboltFiltering()
