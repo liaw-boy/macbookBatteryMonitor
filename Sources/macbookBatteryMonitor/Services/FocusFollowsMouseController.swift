@@ -182,7 +182,7 @@ final class FocusFollowsMouseController {
     private nonisolated static func elementToFocus(_ window: FocusFollowsMouse.Window, frontmost: pid_t?) -> AXUIElement? {
         // 鍵盤焦點在最前面 App 以外的地方（例如 Spotlight 這類浮動輸入框）：搶走焦點會把它關掉
         let system = AXUIElementCreateSystemWide()
-        AXUIElementSetMessagingTimeout(system, 0.2)
+        // 不設等待上限：對 system-wide 元素設定會改到整個程式的預設值；這裡在背景執行，等久一點不影響畫面
         var focusedApp: AnyObject?
         if let frontmost, AXUIElementCopyAttributeValue(system, kAXFocusedApplicationAttribute as CFString, &focusedApp) == .success,
            let focusedApp, CFGetTypeID(focusedApp) == AXUIElementGetTypeID() {
