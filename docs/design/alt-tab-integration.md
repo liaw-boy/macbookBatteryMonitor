@@ -30,7 +30,7 @@ alt-tab-macos 是 GPL-3.0。本專案以「保留所有權利」的條款散布�
 - **幻影視窗判斷**：視窗在畫面上（ordered-in）、縮小或所屬 App 隱藏就收；否則只有它位在「目前沒顯示的 Space」才收，背景分頁與 Electron `show:false` 的視窗因此不會出現。這些位元來自對照實際視窗狀態的逆向，每次 macOS 大版本要重新驗證。
 - **最近使用順序只因真正的焦點事件移動**（App 啟用、AX 回報焦點／主視窗改變），不因輪詢移動。
 - **沒有視窗的 App**（例如「音樂」按紅色叉叉）以佔位磚塊列出，選到時用 `NSWorkspace` 讓它重新開窗。
-- **跨 Space 切換**：`_SLPSSetFrontProcessWithOptions` 把行程帶到前面（單獨用不會切 Space），再設成最前面的 App 並啟用它，由 macOS 切到它有視窗的 Space；目標視窗出現在畫面上後用 AX 的 raise。同 Space 直接用 AX 的 raise。
+- **跨 Space 切換**：`_SLPSSetFrontProcessWithOptions` 把行程帶到前面（單獨用不會切 Space），再設成最前面的 App 並啟用它，由 macOS 切到它有視窗的 Space；目標視窗出現在畫面上後，還不是作用中才用 AX 的 raise。同 Space 直接用 AX 的 raise。
 
 ## 功能狀態
 
